@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mi Golda 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --pink:#ff2d78;
+    --pink-glow:#ff2d78cc;
+    --blue:#00c3ff;
+    --blue-glow:#00c3ffcc;
+    --dark:#0a0010;
+    --dark2:#0d0020;
+  }
+  body{font-family:'Lato',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden;}
+
+  /* ===================== LOGIN ===================== */
+  #login-screen{
+    position:fixed;inset:0;z-index:9999;
+    background:var(--dark);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+  }
+  .login-bg{
+    position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  }
+  .login-bg span{
+    position:absolute;font-size:1.5rem;animation:floatPetal 8s linear infinite;opacity:0;
+  }
+  @keyframes floatPetal{
+    0%{transform:translateY(110vh) rotate(0deg);opacity:0.7;}
+    100%{transform:translateY(-10vh) rotate(720deg);opacity:0;}
+  }
+  .login-box{
+    position:relative;z-index:2;
+    background:rgba(255,255,255,0.04);
+    border:1.5px solid var(--pink);
+    border-radius:24px;
+    padding:3rem 2.5rem;
+    width:90%;max-width:400px;
+    text-align:center;
+    box-shadow:0 0 40px var(--pink-glow),0 0 80px rgba(0,195,255,0.2);
+    backdrop-filter:blur(10px);
+  }
+  .login-box h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.2rem;
+    color:var(--pink);
+    text-shadow:0 0 20px var(--pink-glow);
+    margin-bottom:0.3rem;
+  }
+  .login-box p{color:var(--blue);font-size:0.95rem;margin-bottom:2rem;text-shadow:0 0 10px var(--blue-glow);}
+  .login-box input{
+    width:100%;padding:0.85rem 1.2rem;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,45,120,0.4);
+    border-radius:12px;color:#fff;font-size:1rem;
+    margin-bottom:1rem;outline:none;transition:border 0.3s,box-shadow 0.3s;
+  }
+  .login-box input:focus{border-color:var(--pink);box-shadow:0 0 15px var(--pink-glow);}
+  .login-box input::placeholder{color:rgba(255,255,255,0.35);}
+  .login-btn{
+    width:100%;padding:0.9rem;
+    background:linear-gradient(135deg,var(--pink),var(--blue));
+    border:none;border-radius:12px;color:#fff;
+    font-size:1.1rem;font-weight:700;cursor:pointer;
+    letter-spacing:1px;transition:opacity 0.3s,box-shadow 0.3s;
+    box-shadow:0 0 20px var(--pink-glow);
+  }
+  .login-btn:hover{opacity:0.88;box-shadow:0 0 35px var(--pink-glow),0 0 35px var(--blue-glow);}
+  .login-error{color:#ff6b6b;font-size:0.9rem;margin-top:0.7rem;min-height:1.2rem;}
+  .heart-row{font-size:1.4rem;margin-bottom:1.2rem;animation:pulse 1.5s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);};}
+
+  /* ===================== MAIN PAGE ===================== */
+  #main-page{display:none;}
+
+  /* ===== WELCOME ANIMATION ===== */
+  #welcome-overlay{
+    position:fixed;inset:0;z-index:8888;
+    background:var(--dark);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:1rem;
+  }
+  #welcome-overlay h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,5vw,3.5rem);
+    color:var(--pink);
+    text-shadow:0 0 30px var(--pink-glow),0 0 60px var(--pink-glow);
+    text-align:center;padding:0 1rem;
+    opacity:0;animation:wText 1.5s ease forwards 0.5s;
+  }
+  #welcome-overlay .sub{
+    font-size:1.1rem;color:var(--blue);
+    text-shadow:0 0 15px var(--blue-glow);
+    opacity:0;animation:wText 1.5s ease forwards 1.2s;
+  }
+  @keyframes wText{to{opacity:1;}}
+  .welcome-flowers{font-size:2rem;opacity:0;animation:wText 1s ease forwards 2s;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,0,16,0.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,45,120,0.3);
+    padding:0.8rem 1.5rem;
+    display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  }
+  nav a{
+    color:rgba(255,255,255,0.7);text-decoration:none;
+    font-size:0.85rem;letter-spacing:0.5px;padding:0.3rem 0.7rem;
+    border-radius:20px;transition:all 0.3s;border:1px solid transparent;
+  }
+  nav a:hover{color:var(--pink);border-color:var(--pink);box-shadow:0 0 10px var(--pink-glow);}
+
+  /* ===== SECTIONS ===== */
+  section{padding:5rem 1.5rem;max-width:860px;margin:0 auto;}
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    text-align:center;margin-bottom:2.5rem;
+    position:relative;
+  }
+  .section-title.pink{color:var(--pink);text-shadow:0 0 20px var(--pink-glow);}
+  .section-title.blue{color:var(--blue);text-shadow:0 0 20px var(--blue-glow);}
+  .section-title::after{
+    content:'';display:block;width:60px;height:2px;
+    background:linear-gradient(90deg,var(--pink),var(--blue));
+    margin:0.7rem auto 0;border-radius:2px;
+    box-shadow:0 0 10px var(--pink-glow);
+  }
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--pink),var(--blue),transparent);
+    margin:0 auto;max-width:860px;opacity:0.4;
+  }
+
+  /* ===== SECTION 1 — POR QUE ===== */
+  #porque .card{
+    background:rgba(255,45,120,0.05);
+    border:1px solid rgba(255,45,120,0.25);
+    border-radius:20px;padding:2.5rem;
+    line-height:1.9;font-size:1.05rem;color:rgba(255,255,255,0.88);
+    box-shadow:0 0 30px rgba(255,45,120,0.1);
+  }
+  #porque .card p{margin-bottom:1.2rem;}
+  #porque .card p:last-child{margin-bottom:0;}
+  #porque .opening{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:1.2rem;color:var(--pink);text-shadow:0 0 10px var(--pink-glow);
+    display:block;margin-bottom:1.5rem;text-align:center;
+  }
+
+  /* ===== SECTION 2 — COMPROMISOS ===== */
+  #compromisos{background:rgba(0,195,255,0.02);}
+  .compromiso-card{
+    background:rgba(255,255,255,0.04);
+    border-left:3px solid var(--pink);
+    border-radius:0 16px 16px 0;
+    padding:1.5rem 1.8rem;margin-bottom:1.5rem;
+    position:relative;overflow:hidden;
+    transition:transform 0.3s,box-shadow 0.3s;
+  }
+  .compromiso-card:hover{
+    transform:translateX(8px);
+    box-shadow:0 0 25px rgba(255,45,120,0.2);
+  }
+  .compromiso-card::before{
+    content:'';position:absolute;top:0;right:0;
+    width:80px;height:100%;
+    background:linear-gradient(270deg,rgba(0,195,255,0.07),transparent);
+  }
+  .compromiso-card h3{
+    font-family:'Playfair Display',serif;
+    color:var(--pink);font-size:1.15rem;
+    text-shadow:0 0 10px var(--pink-glow);margin-bottom:0.6rem;
+  }
+  .compromiso-card p{color:rgba(255,255,255,0.82);line-height:1.8;}
+  .num{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--pink),var(--blue));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    font-weight:700;font-size:0.85rem;margin-bottom:0.3rem;
+  }
+
+  /* ===== SECTION 3 — JARDIN ===== */
+  #jardin{padding:0;}
+  .jardin-wrapper{
+    background:#000;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-start;padding:4rem 1.5rem;
+    position:relative;overflow:hidden;
+  }
+  .jardin-wrapper .section-title{position:relative;z-index:2;}
+  .jardin-msg{
+    font-family:'Playfair Display',serif;font-style:italic;
+    color:rgba(255,150,190,0.8);text-align:center;
+    font-size:1.05rem;max-width:600px;margin-bottom:3rem;
+    position:relative;z-index:2;line-height:1.7;
+  }
+  #canvas-jardin{display:block;width:100%;max-width:700px;position:relative;z-index:2;}
+  .jardin-hint{
+    color:rgba(255,255,255,0.4);font-size:0.85rem;
+    text-align:center;margin-top:1.5rem;position:relative;z-index:2;
+    animation:blink 2s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:0.4;}50%{opacity:1;};}
+
+  /* ===== SECTION 4 — ONLY WE TWO ===== */
+  #music{text-align:center;}
+  .music-phrase{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:clamp(1rem,2.5vw,1.4rem);
+    color:rgba(255,255,255,0.75);line-height:1.9;
+    max-width:640px;margin:0 auto 2.5rem;
+    border-left:3px solid var(--blue);
+    padding-left:1.5rem;text-align:left;
+    text-shadow:0 0 10px rgba(0,195,255,0.3);
+  }
+  .yt-wrap{
+    position:relative;padding-bottom:56.25%;height:0;
+    border-radius:16px;overflow:hidden;
+    border:1px solid rgba(255,45,120,0.3);
+    box-shadow:0 0 40px rgba(255,45,120,0.15),0 0 40px rgba(0,195,255,0.1);
+    max-width:700px;margin:0 auto;
+  }
+  .yt-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+
+  /* ===== SECTION 5 — RESUMEN ===== */
+  #resumen{text-align:center;}
+  .resumen-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,45,120,0.3);
+    border-radius:20px;padding:2.5rem;
+    line-height:1.9;font-size:1.05rem;
+    color:rgba(255,255,255,0.88);
+    box-shadow:0 0 40px rgba(255,45,120,0.1),0 0 40px rgba(0,195,255,0.05);
+    text-align:left;max-width:700px;margin:0 auto;
+  }
+  .resumen-card p{margin-bottom:1.2rem;}
+  .resumen-firma{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:1.3rem;color:var(--pink);
+    text-shadow:0 0 15px var(--pink-glow);
+    text-align:center;margin-top:2rem;
+    display:block;
+  }
+
+  /* ===== SECTION 6 — FUTURO ===== */
+  #futuro{text-align:center;}
+  .futuro-inner{
+    background:rgba(0,195,255,0.05);
+    border:1px solid rgba(0,195,255,0.3);
+    border-radius:20px;padding:2.5rem;
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:1.2rem;line-height:1.9;
+    color:rgba(255,255,255,0.88);
+    box-shadow:0 0 30px rgba(0,195,255,0.1);
+    max-width:640px;margin:0 auto;
+  }
+  .future-icons{font-size:2rem;margin-bottom:1.5rem;}
+
+  /* ===== SECTION 7 — CONTADOR ===== */
+  #contador{text-align:center;}
+  .contador-display{
+    display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;
+  }
+  .count-box{
+    background:rgba(255,45,120,0.08);
+    border:1px solid rgba(255,45,120,0.4);
+    border-radius:16px;padding:1.5rem 2rem;
+    min-width:120px;
+    box-shadow:0 0 20px rgba(255,45,120,0.15);
+    transition:box-shadow 0.3s;
+  }
+  .count-box:hover{box-shadow:0 0 35px var(--pink-glow);}
+  .count-num{
+    font-family:'Playfair Display',serif;
+    font-size:3rem;font-weight:700;
+    color:var(--pink);text-shadow:0 0 20px var(--pink-glow);
+    display:block;
+  }
+  .count-label{
+    font-size:0.8rem;color:rgba(255,255,255,0.5);
+    letter-spacing:1px;text-transform:uppercase;margin-top:0.3rem;
+  }
+  .contador-msg{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:1.1rem;color:var(--blue);
+    text-shadow:0 0 10px var(--blue-glow);
+    margin-top:2rem;
+  }
+
+  /* ===== SECTION 8 — DESEOS ===== */
+  #deseos{}
+  .deseo-item{
+    display:flex;align-items:flex-start;gap:1rem;
+    padding:1.2rem 1.5rem;margin-bottom:1rem;
+    background:rgba(255,255,255,0.03);
+    border-radius:14px;border:1px solid rgba(255,45,120,0.15);
+    transition:all 0.3s;
+  }
+  .deseo-item:hover{
+    background:rgba(255,45,120,0.07);
+    border-color:rgba(255,45,120,0.4);
+    box-shadow:0 0 20px rgba(255,45,120,0.1);
+    transform:translateX(6px);
+  }
+  .deseo-icon{font-size:1.5rem;flex-shrink:0;margin-top:0.1rem;}
+  .deseo-text{font-size:1rem;color:rgba(255,255,255,0.85);line-height:1.7;}
+
+  /* ===== FLOATING FLOWERS GLOBAL ===== */
+  .global-flower{
+    position:fixed;pointer-events:none;z-index:0;
+    font-size:1.2rem;animation:floatUp 12s linear infinite;opacity:0;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+    10%{opacity:0.6;}
+    90%{opacity:0.3;}
+    100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    text-align:center;padding:3rem 1rem;
+    color:rgba(255,255,255,0.3);font-size:0.85rem;
+    border-top:1px solid rgba(255,45,120,0.15);
+  }
+  footer span{color:var(--pink);text-shadow:0 0 8px var(--pink-glow);}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="login-screen">
+  <div class="login-bg" id="login-bg"></div>
+  <div class="login-box">
+    <div class="heart-row">💕</div>
+    <h1>Mi Golda</h1>
+    <p>Un lugar creado solo para ti 🌸</p>
+    <input type="text" id="inp-name" placeholder="Tu nombre especial..." autocomplete="off"/>
+    <input type="password" id="inp-pass" placeholder="La frase secreta..." autocomplete="off"/>
+    <button class="login-btn" onclick="tryLogin()">Entrar ✨</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ============ WELCOME OVERLAY ============ -->
+<div id="welcome-overlay" style="display:none;">
+  <div class="welcome-flowers">🌸 🌷 🌸</div>
+  <h2>Bienvenida gordita de mi vida</h2>
+  <p class="sub">Este lugar fue hecho con todo mi amor para ti 💕</p>
+</div>
+
+<!-- ============ MAIN PAGE ============ -->
+<div id="main-page">
+
+  <nav>
+    <a href="#porque">El porqué</a>
+    <a href="#compromisos">Compromisos</a>
+    <a href="#jardin">Jardín</a>
+    <a href="#music">Only We Two</a>
+    <a href="#resumen">Resumen</a>
+    <a href="#futuro">Futuro</a>
+    <a href="#contador">Contador</a>
+    <a href="#deseos">Mis deseos</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div style="text-align:center;padding:5rem 1.5rem 3rem;position:relative;overflow:hidden;">
+    <div style="font-size:3rem;margin-bottom:1rem;animation:pulse 2s ease-in-out infinite;">💕</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,4rem);
+      background:linear-gradient(135deg,var(--pink),var(--blue));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      margin-bottom:0.8rem;">Para mi Golda hermosa</h1>
+    <p style="color:rgba(255,255,255,0.5);font-size:1rem;letter-spacing:1px;">De Tommy, con todo su corazón</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 1 — POR QUÉ ===== -->
+  <section id="porque">
+    <h2 class="section-title pink reveal">El porqué de esta página</h2>
+    <div class="card reveal">
+      <span class="opening">Hola mi gordita linda...</span>
+      <p>Esta página web fue creada por mí el día de ayer por la noche, queriendo expresar bien todo lo que no pude expresar, o no lo expresé de buena forma.</p>
+      <p>Primeramente quiero que sepas que te amo muchísimo y que cada palabra es honesta y viene desde el fondo de mi corazón.</p>
+      <p>Mi vida, empezaré por algo muy importante que fue el principio cuando hablé sobre esto. De todo corazón, no me supe expresar bien al momento de querer hablarte de ese tema. Me sentí con la mente en blanco, sentí nervios y miedo porque para mí es algo importante. Por esa razón no encontraba las palabras, me trababa o repetía mucho lo mismo — fueron los nervios que me dieron por no saber cómo empezar.</p>
+      <p>Porque me sentía insuficiente. Por alguna razón sentía que hacía las cosas mal, que no lo hacía de la mejor manera, a pesar de que estaba dando mucho de mí. Y ese pensar vino porque a veces sentía que le molestaba mucho... porque siento que mi intensidad es muy intensa. También porque me considero una personita aburrida, y mi sensibilidad a veces hace que sienta que soy una persona difícil de lidiar. Por todas esas cosas me vino el pensamiento de que si la estaba aburriendo por como es mi forma de ser — por eso realmente quería tocar el tema, mi vida. Quería saber si se sentía bien conmigo y si necesitaba mejorar algo, lo quería saber para mejorar, porque yo quiero que usted sea la mujer que me acompañe en toda mi vida.</p>
+      <p>Mire, cuando me dijo que si yo le quería dejar de hablar y que por eso le decía lo que le mencioné — no es así, mi vida. Créame que le hablé de eso porque realmente quiero saber cómo se siente. Tampoco quiero que usted me deje de hablar, porque créame que eso no quise dar a entender, y perdóneme porque se interpretó así. Pero no es así, mi vida.</p>
+      <p>Mire, la razón por la que estaba llorando sin parar era porque realmente no la quiero perder, y en verdad me sentía afectado por todos esos pensamientos porque sentía que la estaba regando.</p>
+      <p>Mire, cuando estaba en la casita de su abuela, ¿se acuerda que estuve llorando feo cuando me dijo lo de los hijitos? Puede parecer algo sin sentido por lo que lloré, pero créame que sí me afectó. Aunque lo que más me afectó fue que me dijo que iban a salir sensibles y me dijo "no, mentira, porque los voy a tener con otro" — eso fue lo que más me afectó, porque lo sentí tan real. Sus palabras a veces siento que exagero, pero sí me dolió, por eso estaba llorando más. Es que yo quiero tener un futuro con usted y solo con usted, y cuando me dijo eso pensé: "creo que no me ve en su futuro."</p>
+      <p>Perdóneme, Golda. No encontré las palabras en ese momento para expresar bien todo, amol. Y también no lograba calmarme porque yo tengo algo raro: si me dice que me calme, más voy a llorar. Es como una reacción a su contacto, pero no es precisamente malo — es algo bueno, porque realmente me siento cómodo al mostrar ese lado con usted. Por eso estaba bien llorón. Y cuando usted me limpiaba las lágrimas, lloraba más, porque me sentí escuchado, comprendido, y en mi lugar seguro.</p>
+      <p>Tengo el miedo de que todo cambie de la noche a la mañana, y por eso trato de estar atento a todo, mi vida, porque perderte no está en mi opción.</p>
+      <p>Gracias, mi gordita, por haber aclarado toda esta situación. Ahora me tocó aclarar a mí del porqué le comenté eso. Quiero hacerle un resumen que demuestra todo, mi Golda hermosa, en un enfoque más sensible y sentimental. 💕</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 2 — COMPROMISOS ===== -->
+  <section id="compromisos">
+    <h2 class="section-title blue reveal">Nuestros compromisos</h2>
+
+    <div class="compromiso-card reveal">
+      <span class="num">COMPROMISO 01</span>
+      <h3>Comunicarme con más facilidad, dejando atrás los nervios</h3>
+      <p>Me comprometo a seguir abriendo mi corazón con usted, mi Golda, buscando siempre las palabras correctas para expresarte lo que siento, dejando que me siga conociendo tal como soy, mi amol, sin miedo a bloquearme.</p>
+    </div>
+
+    <div class="compromiso-card reveal">
+      <span class="num">COMPROMISO 02</span>
+      <h3>Cuidar y valorar nuestra relación cada día</h3>
+      <p>Prometo estar completamente atento a nosotros, mi cachetona bella, a tus detalles, a lo que sientes y a lo que necesitas, haciendo de su felicidad y de nuestra unión mi prioridad diaria.</p>
+    </div>
+
+    <div class="compromiso-card reveal">
+      <span class="num">COMPROMISO 03</span>
+      <h3>Construir con usted ese futuro que soñamos</h3>
+      <p>Me comprometo a esforzarme cada día para ser el hombre que te acompañe en toda su vida, trabajando juntos por ese hermoso futuro del que hablamos.</p>
+    </div>
+
+    <div class="compromiso-card reveal">
+      <span class="num">COMPROMISO 04</span>
+      <h3>Abrazar mi sensibilidad para mejorar por los dos</h3>
+      <p>Prometo canalizar toda mi intensidad y mi sensibilidad de manera positiva, no para agobiarle, sino para recordarle a diario lo mucho que me importas y lo mucho que deseo que te sientas amada y protegida a mi lado.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 3 — JARDÍN ===== -->
+  <section id="jardin" style="max-width:100%;padding:0;">
+    <div class="jardin-wrapper">
+      <h2 class="section-title pink" style="margin-bottom:1rem;">El jardín de las rosas eternas</h2>
+      <p class="jardin-msg">Cada rosa de este jardín representa una razón por la que quiero hacer las cosas bien con usted 🌹<br><br>Desplázate hacia abajo o toca las flores para verlas brotar...</p>
+      <canvas id="canvas-jardin" height="520"></canvas>
+      <p class="jardin-hint">↕ Haz scroll o toca para que florezcan las rosas</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 4 — ONLY WE TWO ===== -->
+  <section id="music">
+    <h2 class="section-title pink reveal">Only We Two</h2>
+    <div class="music-phrase reveal">
+      "I didn't mean to put you through this... I can tell we cannot sweep this under the carpet. I hope that I can turn back the time to make it all alright, all alright for us. I'll promise to build a new world for us two, with you in the middle."
+    </div>
+    <div class="yt-wrap reveal">
+      <iframe src="https://www.youtube.com/embed/IvPT2QuCIOA?autoplay=0&rel=0" allowfullscreen allow="autoplay"></iframe>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 5 — RESUMEN ===== -->
+  <section id="resumen">
+    <h2 class="section-title blue reveal">Resumen</h2>
+    <div class="resumen-card reveal">
+      <p>Mi gordita linda, creé esta página con el corazón en la mano porque ayer los nervios y el miedo me bloquearon por completo, y me dolió mucho no haber sabido expresarme como realmente te merecés.</p>
+      <p>Quiero que sepas, desde lo más profundo de mí, que te amo con una fuerza inmensa y que cada palabra que leés acá es la honestidad. A veces me invade el miedo de que mi intensidad o mi sensibilidad te resulten abrumadoras, pero quiero que entiendas que todo eso nace únicamente de mis ganas de mejorar para usted y de verte feliz a mi lado.</p>
+      <p>Mis lágrimas cayeron al hablar de nuestro futuro porque me conmovió el alma sentirme en mi hogar, un hogar donde me siento perteneciente.</p>
+      <p>Gracias por su paciencia y por aclarar todo conmigo. Tenerte en mi vida es uno de los regalos más grandes que he recibido, y quiero construir nuestro futuro cuidando lo que tenemos día a día. Prometo dar lo mejor de mí para escucharte, comprenderte y estar atento a nosotros en cada etapa que nos toque vivir.</p>
+      <p style="text-align:center;font-size:1.1rem;color:rgba(255,255,255,0.9);">Te amo muchísimo, mi Golda 💕</p>
+      <span class="resumen-firma">De Tommy para Ileanita 🌹</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 6 — FUTURO SOÑADO ===== -->
+  <section id="futuro">
+    <h2 class="section-title pink reveal">Futuro soñado</h2>
+    <div class="futuro-inner reveal">
+      <div class="future-icons">👨‍👩‍👧‍👦 🏡 💍</div>
+      <p>Hola mi gordita, en unos años espero poder tener una familia contigo, ser tu esposo y tener unos bellos hijos, donde Dios, el amor y la abundancia sean el pilar de nuestro hogar. 🙏💕</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 7 — CONTADOR ===== -->
+  <section id="contador">
+    <h2 class="section-title blue reveal">Contador de nuestros días juntitos mi gorda</h2>
+    <div class="contador-display reveal" id="contador-display"></div>
+    <p class="contador-msg reveal" id="contador-msg"></p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECCIÓN 8 — MIS DESEOS ===== -->
+  <section id="deseos">
+    <h2 class="section-title pink reveal">Mis deseos</h2>
+    <p style="text-align:center;color:rgba(255,255,255,0.5);margin-bottom:2.5rem;font-style:italic;" class="reveal">Primeramente, mi Golda, espero...</p>
+
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">🎂</span>
+      <span class="deseo-text">Pasar todos tus cumpleaños a tu lado, cada uno de ellos, sin excepción.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">📈</span>
+      <span class="deseo-text">Progresar y crecer juntos, construyendo una vida mejor los dos como equipo.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">💪</span>
+      <span class="deseo-text">Superar todos los problemas y mejorar juntos en cada uno de ellos.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">🎓</span>
+      <span class="deseo-text">Estar en tus graduaciones, aplaudiéndote en ese gran momento que mereces tanto.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">🌟</span>
+      <span class="deseo-text">Estar presente en cada etapa de tu vida, en las buenas y en las que cuestan más.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">💍</span>
+      <span class="deseo-text">Llegar a casarme contigo — ese sueño que cargo en el corazón y que espero con toda mi alma.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">👶</span>
+      <span class="deseo-text">Tener hijos contigo, una familia llena de amor, de risas y de Dios en el centro.</span>
+    </div>
+    <div class="deseo-item reveal">
+      <span class="deseo-icon">♾️</span>
+      <span class="deseo-text">Durar para toda la vida contigo, mi Golda. Y espero que así sea. 💕</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Hecho con todo el amor del mundo 💕</p>
+    <p style="margin-top:0.5rem;"><span>Tommy</span> para <span>Ileanita</span> — 2026 🌹</p>
+  </footer>
+
+</div><!-- end main-page -->
+
+<!-- FLOATING FLOWERS -->
+<div id="global-flowers"></div>
+
+<script>
+// ===== LOGIN =====
+function tryLogin(){
+  const name = document.getElementById('inp-name').value.trim().toLowerCase();
+  const pass = document.getElementById('inp-pass').value.trim().toLowerCase();
+  const err = document.getElementById('login-error');
+  if(name === 'mi golda' && pass === 'te amo'){
+    document.getElementById('login-screen').style.display='none';
+    showWelcome();
+  } else {
+    err.textContent = '💕 Revisa el nombre o la frase secreta, mi amor...';
+    setTimeout(()=>err.textContent='',3000);
+  }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+
+// ===== LOGIN FLOATING PETALS =====
+const lb = document.getElementById('login-bg');
+const petals = ['🌸','🌷','💕','🌺','✨','💖'];
+for(let i=0;i<18;i++){
+  const s = document.createElement('span');
+  s.textContent = petals[Math.floor(Math.random()*petals.length)];
+  s.style.left = Math.random()*100+'%';
+  s.style.animationDelay = Math.random()*8+'s';
+  s.style.animationDuration = (6+Math.random()*6)+'s';
+  s.style.fontSize = (0.9+Math.random()*0.8)+'rem';
+  lb.appendChild(s);
+}
+
+// ===== WELCOME =====
+function showWelcome(){
+  const wo = document.getElementById('welcome-overlay');
+  wo.style.display='flex';
+  setTimeout(()=>{
+    wo.style.transition='opacity 1s ease';
+    wo.style.opacity='0';
+    setTimeout(()=>{
+      wo.style.display='none';
+      document.getElementById('main-page').style.display='block';
+      initPage();
+    },1000);
+  },4000);
+}
+
+function initPage(){
+  startGlobalFlowers();
+  initCounter();
+  initGarden();
+  initScrollReveal();
+}
+
+// ===== GLOBAL FLOWERS =====
+function startGlobalFlowers(){
+  const fc = document.getElementById('global-flowers');
+  const fl = ['🌸','🌷','🌺','💐','🌹','✨','💕'];
+  setInterval(()=>{
+    const d = document.createElement('div');
+    d.className='global-flower';
+    d.textContent = fl[Math.floor(Math.random()*fl.length)];
+    d.style.left = Math.random()*100+'vw';
+    d.style.animationDuration = (10+Math.random()*8)+'s';
+    d.style.animationDelay = '0s';
+    d.style.fontSize = (0.8+Math.random()*0.8)+'rem';
+    fc.appendChild(d);
+    setTimeout(()=>d.remove(),20000);
+  },800);
+}
+
+// ===== COUNTER =====
+function initCounter(){
+  const start = new Date('2026-04-20T00:00:00');
+  function update(){
+    const now = new Date();
+    const diff = now - start;
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hrs  = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs = Math.floor((diff%(1000*60))/1000);
+    document.getElementById('contador-display').innerHTML=`
+      <div class="count-box"><span class="count-num">${days}</span><div class="count-label">Días</div></div>
+      <div class="count-box"><span class="count-num">${hrs}</span><div class="count-label">Horas</div></div>
+      <div class="count-box"><span class="count-num">${mins}</span><div class="count-label">Minutos</div></div>
+      <div class="count-box"><span class="count-num">${secs}</span><div class="count-label">Segundos</div></div>
+    `;
+    document.getElementById('contador-msg').textContent = `${days} días juntitos y contando... 💕`;
+  }
+  update();
+  setInterval(update,1000);
+}
+
+// ===== GARDEN =====
+function initGarden(){
+  const canvas = document.getElementById('canvas-jardin');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 700;
+  canvas.width = W;
+  canvas.height = 520;
+
+  const reasons = [
+    'Porque me haces sentir en casa',
+    'Porque tu sonrisa lo cambia todo',
+    'Porque quiero crecer contigo',
+    'Porque me enseñas a ser mejor',
+    'Porque eres mi lugar seguro',
+    'Porque te amo tal como eres',
+    'Porque quiero tu futuro',
+    'Porque cada día contigo vale',
+  ];
+
+  const roses = [];
+  const count = 8;
+  for(let i=0;i<count;i++){
+    const x = (W/(count+1))*(i+1);
+    roses.push({x, bloom:0, reason:reasons[i]});
+  }
+
+  let progress = 0;
+
+  function draw(){
+    ctx.clearRect(0,0,W,520);
+
+    // dark soil
+    const grad = ctx.createLinearGradient(0,400,0,520);
+    grad.addColorStop(0,'#1a0a00');
+    grad.addColorStop(1,'#0d0500');
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,400,W,120);
+
+    // soil texture line
+    ctx.strokeStyle='rgba(255,100,50,0.15)';
+    ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,400);ctx.lineTo(W,400);ctx.stroke();
+
+    roses.forEach((r,i)=>{
+      const b = r.bloom;
+      const stemH = 200 * Math.min(b,1);
+      const gx = r.x;
+      const groundY = 400;
+
+      // stem
+      if(b>0){
+        const stemGrad = ctx.createLinearGradient(gx,groundY,gx,groundY-stemH);
+        stemGrad.addColorStop(0,'#003300');
+        stemGrad.addColorStop(1,'#006600');
+        ctx.strokeStyle=stemGrad;
+        ctx.lineWidth=3;
+        ctx.shadowColor='#00ff6644';
+        ctx.shadowBlur=6;
+        ctx.beginPath();
+        ctx.moveTo(gx,groundY);
+        ctx.bezierCurveTo(gx-10,groundY-stemH*0.4,gx+10,groundY-stemH*0.7,gx,groundY-stemH);
+        ctx.stroke();
+        ctx.shadowBlur=0;
+
+        // leaf
+        if(b>0.4){
+          const lf = (b-0.4)/0.6;
+          ctx.save();
+          ctx.translate(gx-4,groundY-stemH*0.55);
+          ctx.rotate(-0.5);
+          ctx.fillStyle=`rgba(0,180,50,${lf*0.8})`;
+          ctx.beginPath();
+          ctx.ellipse(0,0,12*lf,6*lf,0,0,Math.PI*2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // rose petals
+      if(b>0.5){
+        const pf = (b-0.5)/0.5;
+        const flY = groundY - stemH;
+        const r2 = 22*pf;
+
+        // glow
+        ctx.shadowColor='#ff2d78';
+        ctx.shadowBlur=25*pf;
+
+        // outer petals
+        for(let p=0;p<8;p++){
+          const angle = (p/8)*Math.PI*2;
+          const px = gx + Math.cos(angle)*r2*1.3;
+          const py = flY + Math.sin(angle)*r2*0.9;
+          ctx.beginPath();
+          ctx.ellipse(px,py,r2*0.65,r2*0.5,angle,0,Math.PI*2);
+          ctx.fillStyle=`rgba(255,${Math.floor(45+p*10)},${Math.floor(120-p*5)},${pf*0.9})`;
+          ctx.fill();
+        }
+
+        // center petals
+        for(let p=0;p<6;p++){
+          const angle = (p/6)*Math.PI*2 + 0.3;
+          const px = gx + Math.cos(angle)*r2*0.7;
+          const py = flY + Math.sin(angle)*r2*0.5;
+          ctx.beginPath();
+          ctx.ellipse(px,py,r2*0.45,r2*0.35,angle,0,Math.PI*2);
+          ctx.fillStyle=`rgba(255,${Math.floor(80+p*8)},${Math.floor(100+p*5)},${pf})`;
+          ctx.fill();
+        }
+
+        // center
+        ctx.beginPath();
+        ctx.arc(gx,flY,r2*0.35,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,200,220,${pf})`;
+        ctx.fill();
+
+        ctx.shadowBlur=0;
+
+        // reason text
+        if(b>=1){
+          ctx.save();
+          ctx.font=`${Math.min(11,W/80)}px Lato,sans-serif`;
+          ctx.fillStyle=`rgba(255,180,210,${Math.min(1,(b-1)*3+0.3)})`;
+          ctx.textAlign='center';
+          const words = r.reason.split(' ');
+          let line='',lines=[];
+          words.forEach(w=>{
+            const test = line+w+' ';
+            if(ctx.measureText(test).width>80 && line!=''){lines.push(line.trim());line=w+' ';}
+            else line=test;
+          });
+          lines.push(line.trim());
+          lines.forEach((l,li)=>ctx.fillText(l,gx,flY-r2*1.8-li*13));
+          ctx.restore();
+        }
+      } else if(b>0 && b<=0.5){
+        // bud
+        const flY = groundY - stemH;
+        ctx.shadowColor='#ff2d78';
+        ctx.shadowBlur=10*b;
+        ctx.beginPath();
+        ctx.ellipse(gx,flY,5*b*2,8*b*2,0,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,45,120,${b*1.5})`;
+        ctx.fill();
+        ctx.shadowBlur=0;
+      }
+    });
+  }
+
+  function animateToProgress(target){
+    const step = ()=>{
+      let changed=false;
+      roses.forEach((r,i)=>{
+        const t = Math.min(1, Math.max(0, target - i*0.1));
+        if(r.bloom < t){r.bloom = Math.min(t, r.bloom+0.02);changed=true;}
+      });
+      draw();
+      if(changed) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  draw();
+
+  // scroll trigger
+  let lastProg = 0;
+  window.addEventListener('scroll',()=>{
+    const el = document.getElementById('jardin');
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const scrolled = Math.max(0, Math.min(1,(vh - rect.top)/(vh + rect.height)));
+    const p = scrolled * 2.0;
+    if(p !== lastProg){lastProg=p;animateToProgress(p);}
+  });
+
+  // touch
+  canvas.addEventListener('click',()=>animateToProgress(2));
+}
+
+// ===== SCROLL REVEAL =====
+function initScrollReveal(){
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+  },{threshold:0.12});
+  els.forEach(el=>obs.observe(el));
+}
+</script>
+</body>
+</html>
